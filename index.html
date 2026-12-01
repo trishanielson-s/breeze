@@ -1,0 +1,1139 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emergency Equipment Drill Study</title>
+
+<style>
+:root {
+  box-sizing: border-box;
+  --bg: #f6f7f9;
+  --fg: #1c2330;
+  --card: #fff;
+  --ac: #1d5fd1;
+  --bd: #d5dae2;
+  --ok: #1a7f3c;
+  --bad: #b3261e;
+  --mut: #5b6575;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12161d;
+    --fg: #e8ecf3;
+    --card: #1c232e;
+    --ac: #6ea0ff;
+    --bd: #334055;
+    --ok: #59c27a;
+    --bad: #ff8a80;
+    --mut: #9aa6b8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12161d;
+  --fg: #e8ecf3;
+  --card: #1c232e;
+  --ac: #6ea0ff;
+  --bd: #334055;
+  --ok: #59c27a;
+  --bad: #ff8a80;
+  --mut: #9aa6b8;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 4px 0 2px;
+}
+
+.sub {
+  color: var(--mut);
+  font-size: .85rem;
+  margin-bottom: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+nav button {
+  flex: 1;
+}
+
+button.on,
+button.pri {
+  background: var(--ac);
+  color: #fff;
+  border-color: var(--ac);
+}
+
+#card {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+#card .tag {
+  font-size: .75rem;
+  color: var(--ac);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 6px;
+}
+
+#card .t {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+#card ol,
+#card ul {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 6px 0;
+}
+
+.opt.ok {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 18%, var(--card));
+}
+
+.opt.no {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 18%, var(--card));
+}
+
+.q {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.fb {
+  margin: 8px 0;
+  font-size: .9rem;
+  color: var(--mut);
+}
+
+.it {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.it h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.it h4 {
+  margin: 8px 0 2px;
+  font-size: .8rem;
+  color: var(--ac);
+  text-transform: uppercase;
+}
+
+.it ol,
+.it ul {
+  margin: 2px 0;
+  padding-left: 22px;
+}
+
+.it p {
+  margin: 2px 0;
+}
+
+.hide {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<main>
+  <h1>Emergency Equipment Hands-on Drill</h1>
+
+  <div class="sub">
+    Study each item in order: preflight, then operation, features or
+    knowledge validation. Verify against your current manual and instructor.
+  </div>
+
+  <nav>
+    <button id="b1" class="on">Flashcards</button>
+    <button id="b2">Quiz</button>
+    <button id="b3">Study guide</button>
+  </nav>
+
+  <section id="s1">
+    <div id="card"></div>
+
+    <div class="row">
+      <button id="pv">← Prev</button>
+      <span id="ct" class="sub"></span>
+      <button id="nx">Next →</button>
+    </div>
+
+    <div class="row">
+      <button id="sh">Shuffle equipment</button>
+      <button id="rs">Reset order</button>
+    </div>
+  </section>
+
+  <section id="s2" class="hide"></section>
+  <section id="s3" class="hide"></section>
+
+<script>
+var D = [
+  {
+    n: "AED – HeartSine",
+    p: [
+      "Present & secure",
+      "Status light flashing green",
+      "AED prep kit attached to AED"
+    ]
+  },
+  {
+    n: "EEMK",
+    p: [
+      "Present & secure",
+      "Seal intact"
+    ]
+  },
+  {
+    n: "First Aid Kit",
+    p: [
+      "Present & secure",
+      "Seal intact"
+    ]
+  },
+  {
+    n: "Manual Release Tool (MRT)",
+    p: [
+      "Present & secure"
+    ]
+  },
+  {
+    n: "Emergency Flashlight – Air Lite (Gray)",
+    p: [
+      "Present & secure",
+      "Press TEST button: green light illuminates",
+      "Seal intact"
+    ],
+    o: [
+      "Grasp flashlight and pull firmly outward, breaking the plastic strip (if equipped)",
+      "Flashlight automatically illuminates",
+      "To turn off, replace flashlight in the mounting bracket"
+    ]
+  },
+  {
+    n: "Halotron Fire Extinguisher",
+    p: [
+      "Present & secure",
+      "Gauge in green zone",
+      "Seal intact",
+      "Pin in place"
+    ],
+    note: "Removal and return to stowage are completed during unbracket/bracket of equipment."
+  },
+  {
+    n: "Infant Life Vest",
+    p: [
+      "Present & secure",
+      "Verify correct number on board (12)"
+    ],
+    k: [
+      [
+        "What are the features of the infant life vest?",
+        "Mooring strap to connect to guardian/ABP, and a water-activated locator light"
+      ]
+    ]
+  },
+  {
+    n: "Life Vest – Adult/Child (Single Chamber)",
+    p: [
+      "Present & secure",
+      "Verify correct number of spares (6)"
+    ],
+    features: [
+      "Manual inflation tube",
+      "Water-activated light"
+    ]
+  },
+  {
+    n: "Life Vest – Crew (Single Chamber)",
+    p: [
+      "Present & secure"
+    ],
+    features: [
+      "Orange",
+      "Manual inflation",
+      "Water-activated light"
+    ],
+    k: [
+      [
+        "Once in the water, what swimming techniques would you use?",
+        "Backstroke, doggy paddle, breast stroke"
+      ],
+      [
+        "How would you direct special needs, elderly and non-swimmers to swim?",
+        "Assign an ABP, ensure the flotation device is inflated, and put them on the slide or raft when able"
+      ]
+    ]
+  },
+  {
+    n: "Portable Emergency Locator Transmitter (ELT)",
+    p: [
+      "Present & secure",
+      "Seal intact"
+    ],
+    o: [
+      "Remove ELT from stowage location",
+      "Raise and fully extend antenna",
+      "Remove safety tab and press ON/OFF button, or pull activation lanyard (if equipped). ELT beeps when activated",
+      "If equipped with two-way speech, communicate with search and rescue when in sight and/or heard",
+      "To transmit speech: press and hold Tx button on the side and speak into the microphone",
+      "To receive speech: press and hold Rx button on the side"
+    ]
+  },
+  {
+    n: "Protective Breathing Equipment (PBE) – Essex",
+    p: [
+      "Present & secure",
+      "Two seals intact",
+      "Humidity indicator is blue"
+    ],
+    k: [
+      [
+        "How would you effectively communicate with a PBE on?",
+        "Put the interphone to your throat/voice box so crewmembers can hear you"
+      ],
+      [
+        "What is the indication that oxygen is flowing?",
+        "Hissing sound and a flashing green light"
+      ]
+    ]
+  },
+  {
+    n: "Portable Oxygen Bottle (POB) – Single Valve",
+    p: [
+      "Present & secure",
+      "Gauge indicator at or above 1500 psi",
+      "Flow control knob set to HI when equipped",
+      "Verify ON/OFF valve is off",
+      "Mask present with tubing connected to HI flow oxygen valve"
+    ],
+    k: [
+      [
+        "What procedure would you follow when operating on an infant?",
+        "Set POB to low setting and sweep the mask across the infant’s face with oxygen flowing, about 3 inches from the face"
+      ],
+      [
+        "How would you communicate use of the POB to other crewmembers?",
+        "Use CRM with other FAs and/or call the Flight Deck or crewmembers"
+      ]
+    ]
+  },
+  {
+    n: "Megaphone – ACR Electronics",
+    p: [
+      "Present & secure",
+      "Squeeze the handle: listen for audible clicking sound; ensure green light illuminates"
+    ],
+    o: [
+      "Remove from stowage location",
+      "Squeeze the handle and speak slowly with loud, clear tones into the microphone",
+      "Adjust volume as needed"
+    ]
+  },
+  {
+    n: "Demo Kit",
+    p: [
+      "Kit & contents present",
+      "Equipment applicable to aircraft type",
+      "Equipment intact"
+    ],
+    note: "Trainee MUST remove the contents from the demo kit to properly preflight that equipment is intact."
+  },
+  {
+    n: "Onboard Wheelchair",
+    p: [
+      "Present & secure"
+    ],
+    o: [
+      "Unbuckle the strap and remove wheelchair from stowage",
+      "Place wheelchair on the floor, wheels facing upward",
+      "One hand on the hand grip, other hand on the footrest; pull apart until it locks fully open",
+      "Engage brake by pushing the lever down before guest seating. To move, release the brake lever upward",
+      "TO STOW: secure the lap belt on seat",
+      "Raise the armrests",
+      "Push gently downward on the black release cable at the base of the backrest to collapse",
+      "Replace wheelchair and buckle strap"
+    ]
+  },
+  {
+    n: "PED Fire Kit",
+    p: ["Present & secure"]
+  },
+  {
+    n: "Restraint Kit",
+    p: ["Present & secure"]
+  },
+  {
+    n: "Seatbelt Extensions",
+    p: [
+      "Verify correct number present in kits: 5 in each, 10 total"
+    ]
+  },
+  {
+    n: "Tarmac Delay Kit (TDK)",
+    p: [
+      "Present & secure",
+      "Not opened",
+      "Not expired"
+    ]
+  },
+  {
+    n: "Wheelchair Stowage Kit",
+    p: ["Present & secure"]
+  },
+  {
+    n: "Biohazard Kit",
+    p: [
+      "Present & secure",
+      "Seal intact"
+    ]
+  },
+  {
+    n: "Fire Resistant Gloves",
+    p: ["Present & secure"]
+  },
+  {
+    n: "Life Raft",
+    p: ["Present & secure"]
+  },
+  {
+    n: "Passenger Safety Info Cards (PSICs)",
+    p: [
+      "Visible in seatback pockets",
+      "Applicable to aircraft type",
+      "Correct revision",
+      "Spare PSIC supply between 10 and 50 cards"
+    ]
+  },
+  {
+    n: "Cabin Prep Checklists (CPCLs)",
+    p: [
+      "3 copies present under FA1 jumpseat",
+      "Verify applicable aircraft",
+      "Correct revision"
+    ]
+  },
+  {
+    n: "Emergency Lighting System (ELS)",
+    p: [
+      "Cover intact",
+      "Cabin light set to bright 30 mins prior to 1st flight of the day, to charge the photoluminescent path lighting"
+    ]
+  },
+  {
+    n: "Fixed Lavatory Fire Extinguisher",
+    p: [
+      "Present & secure",
+      "Nozzles not charred or metal in color"
+    ]
+  },
+  {
+    n: "Flight Attendant Jumpseat – Wall-Mounted",
+    p: [
+      "Seat bottom retracts",
+      "Shoulder harness(es) retract",
+      "Headrest(s) intact"
+    ]
+  },
+  {
+    n: "Flight Attendant Jumpseat – Swivel",
+    p: [
+      "Seat pulls out & locks into place",
+      "Seat bottom retracts",
+      "Shoulder harness retracts",
+      "Headrest intact"
+    ]
+  },
+  {
+    n: "Galley Components",
+    p: [
+      "All cart/atlas spaces filled with designated equipment",
+      "All service/waste carts: present, stowed in designated areas",
+      "Secured with brakes set & functional",
+      "Doors closed & locked",
+      "Retaining latches engaged",
+      "Waste cart/bin door flaps retract & seal",
+      "Other galley equipment: secured closed, retaining latches engaged, doors locked"
+    ]
+  },
+  {
+    n: "Interphone",
+    p: [
+      "Remove handset from the cradle",
+      "Press RESET",
+      "Enter desired code or scroll through menu",
+      "Press SELECT",
+      "Listen for corresponding chimes in cabin",
+      "Look for corresponding light illumination on the CLP",
+      "Press RESET",
+      "Replace handset in the cradle"
+    ],
+    ord: 1
+  },
+  {
+    n: "PA System",
+    p: [
+      "Remove handset from the cradle",
+      "Press RESET",
+      "Press 1* or scroll to code PA ALL",
+      "Press SELECT",
+      "Hold PTT button and speak into handset",
+      "Verify volume is adequate for cabin speakers",
+      "Release PTT button to end communication",
+      "Press RESET",
+      "Replace handset in the cradle"
+    ],
+    ord: 1
+  }
+];
+
+var Q = [
+  [
+    "HeartSine AED status light at preflight?",
+    "Flashing green",
+    "Solid green",
+    "Flashing red",
+    "Solid amber"
+  ],
+  [
+    "What is attached to the AED at preflight?",
+    "AED prep kit",
+    "Spare battery only",
+    "First aid kit",
+    "MRT"
+  ],
+  [
+    "PBE humidity indicator should be what color?",
+    "Blue",
+    "Pink",
+    "Green",
+    "White"
+  ],
+  [
+    "How many seals are checked on the Essex PBE?",
+    "Two",
+    "One",
+    "Three",
+    "None"
+  ],
+  [
+    "POB gauge must read at or above?",
+    "1500 psi",
+    "1000 psi",
+    "1800 psi",
+    "2000 psi"
+  ],
+  [
+    "POB ON/OFF valve at preflight?",
+    "Off",
+    "On",
+    "Low",
+    "Either"
+  ],
+  [
+    "Correct number of infant life vests on board?",
+    "12",
+    "10",
+    "8",
+    "6"
+  ],
+  [
+    "Total seatbelt extensions (in kits)?",
+    "10 (5 in each kit)",
+    "5",
+    "8",
+    "12"
+  ],
+  [
+    "Spare PSIC supply must be between?",
+    "10 and 50 cards",
+    "5 and 25",
+    "20 and 60",
+    "10 and 100"
+  ],
+  [
+    "Flashlight TEST button: what should you see?",
+    "Green light",
+    "Red light",
+    "Amber light",
+    "Nothing; it beeps"
+  ],
+  [
+    "How do you turn off the Air Lite flashlight?",
+    "Replace it in the mounting bracket",
+    "Press the TEST button",
+    "Twist the lens",
+    "Pull the strip again"
+  ],
+  [
+    "Halotron extinguisher gauge should be in the?",
+    "Green zone",
+    "Yellow zone",
+    "Red zone",
+    "Any zone"
+  ],
+  [
+    "Fixed lav extinguisher nozzles must be?",
+    "Not charred or metal in color",
+    "White and clean",
+    "Capped",
+    "Sealed with wire"
+  ],
+  [
+    "After removing the ELT from stowage, next step?",
+    "Raise and fully extend antenna",
+    "Press Tx",
+    "Remove seal from case",
+    "Pull the pin"
+  ],
+  [
+    "To transmit speech on the ELT?",
+    "Press and hold Tx",
+    "Press and hold Rx",
+    "Tap ON/OFF twice",
+    "Pull lanyard"
+  ],
+  [
+    "Megaphone preflight shows?",
+    "Audible click and green light",
+    "Red light and beep",
+    "Amber light only",
+    "Steady tone"
+  ],
+  [
+    "Wheelchair brake is engaged by?",
+    "Pushing the lever down",
+    "Pulling the lever up",
+    "Folding the footrest",
+    "Raising armrests"
+  ],
+  [
+    "To collapse the wheelchair?",
+    "Push down on black release cable at base of backrest",
+    "Pull the brake lever up",
+    "Lift the footrest",
+    "Unlock hand grips"
+  ],
+  [
+    "Infant POB procedure?",
+    "Low setting; sweep mask ~3 in from face",
+    "High setting; mask on face",
+    "Off; hold mask",
+    "Low; strap mask on"
+  ],
+  [
+    "Communicating with PBE on?",
+    "Interphone to throat/voice box",
+    "Shout loudly",
+    "Remove hood",
+    "Use hand signals only"
+  ],
+  [
+    "Indication oxygen is flowing in PBE?",
+    "Hissing sound and flashing green light",
+    "Red light",
+    "Cold hood",
+    "Beeping"
+  ],
+  [
+    "When to set cabin lights bright for ELS charging?",
+    "30 mins before 1st flight of the day",
+    "10 mins before each flight",
+    "At boarding",
+    "After landing"
+  ],
+  [
+    "Where are 3 CPCL copies kept?",
+    "Under FA1 jumpseat",
+    "Galley 2",
+    "Flight deck",
+    "Demo kit"
+  ],
+  [
+    "TDK preflight?",
+    "Present & secure, not opened, not expired",
+    "Present, seal broken",
+    "Present & expired ok",
+    "Opened and inventoried"
+  ],
+  [
+    "Preflighting the demo kit requires?",
+    "Removing the contents",
+    "Checking the seal only",
+    "Weighing it",
+    "Nothing extra"
+  ],
+  [
+    "Interphone: after entering the code, press?",
+    "SELECT",
+    "PTT",
+    "PA ALL",
+    "RESET twice"
+  ],
+  [
+    "PA system: to speak you?",
+    "Hold PTT button",
+    "Press 1* only",
+    "Press RESET",
+    "Release handset"
+  ],
+  [
+    "Adult/child life vest: how many spares are required?",
+    "6",
+    "12",
+    "10",
+    "5"
+  ],
+  [
+    "Adult/child life vest features?",
+    "Manual inflation tube and water-activated light",
+    "Mooring strap and locator light",
+    "Automatic inflation and whistle",
+    "Two chambers and a light"
+  ],
+  [
+    "Crew life vest features?",
+    "Orange, manual inflation, water-activated light",
+    "Yellow, auto inflate",
+    "Orange, no light",
+    "Red, manual inflation"
+  ],
+  [
+    "Crew life vest: which swimming techniques are listed?",
+    "Backstroke, doggy paddle, breast stroke",
+    "Freestyle only",
+    "Dive underwater",
+    "Float without moving"
+  ],
+  [
+    "POB: what flow setting is checked during preflight when equipped?",
+    "HI",
+    "LOW",
+    "OFF",
+    "Any setting"
+  ],
+  [
+    "ELT: how do you receive speech if equipped with two-way speech?",
+    "Press and hold Rx",
+    "Press and hold Tx",
+    "Press RESET",
+    "Press TEST"
+  ],
+  [
+    "Galley components: what must waste cart or bin door flaps do?",
+    "Retract and seal",
+    "Remain open",
+    "Be removed",
+    "Lock with a pin"
+  ],
+  [
+    "Swivel jumpseat: what should the seat do?",
+    "Pull out and lock into place",
+    "Remain folded",
+    "Slide without locking",
+    "Detach from the wall"
+  ],
+  [
+    "Infant life vest features?",
+    "Mooring strap and water-activated locator light",
+    "Whistle only",
+    "Two chambers",
+    "Auto inflate valve"
+  ]
+];
+
+function $(i) {
+  return document.getElementById(i);
+}
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;");
+}
+
+function lst(a, t) {
+  return "<" + t + ">" +
+    a.map(function(x) {
+      return "<li>" + esc(x) + "</li>";
+    }).join("") +
+    "</" + t + ">";
+}
+
+var C = [];
+
+D.forEach(function(d) {
+  C.push({
+    t: d.n,
+    tag: "Preflight",
+    f: "Preflight: " + d.n,
+    b: lst(d.p, d.ord ? "ol" : "ul") +
+      (d.note ? "<p class=sub>" + esc(d.note) + "</p>" : "")
+  });
+
+  if (d.o) {
+    C.push({
+      t: d.n,
+      tag: "Operation",
+      f: "Operation: " + d.n,
+      b: lst(d.o, "ol")
+    });
+  }
+
+  if (d.features) {
+    C.push({
+      t: d.n,
+      tag: "Features",
+      f: "Features: " + d.n,
+      b: lst(d.features, "ul")
+    });
+  }
+
+  (d.k || []).forEach(function(k) {
+    C.push({
+      t: d.n,
+      tag: "Knowledge Validation · " + d.n,
+      f: k[0],
+      b: "<p>" + esc(k[1]) + "</p>"
+    });
+  });
+});
+
+var O = C.slice();
+var i = 0;
+var sd = false;
+
+function show() {
+  var c = O[i];
+
+  $("card").innerHTML =
+    "<div class=tag>" +
+      (sd ? c.tag + " · answer" : c.tag) +
+    "</div>" +
+    (
+      sd
+        ? "<div class=t>" + esc(c.t) + "</div>" + c.b
+        : "<div class=t>" + esc(c.f) +
+          "</div><div class=sub>Tap to flip</div>"
+    );
+
+  $("ct").textContent = (i + 1) + " / " + O.length;
+}
+
+$("card").onclick = function() {
+  sd = !sd;
+  show();
+};
+
+$("nx").onclick = function() {
+  i = (i + 1) % O.length;
+  sd = false;
+  show();
+};
+
+$("pv").onclick = function() {
+  i = (i - 1 + O.length) % O.length;
+  sd = false;
+  show();
+};
+
+$("sh").onclick = function() {
+  var groups = D.map(function(d) {
+    return C.filter(function(c) {
+      return c.t === d.n;
+    });
+  });
+
+  for (var a = groups.length - 1; a > 0; a--) {
+    var j = Math.floor(Math.random() * (a + 1));
+    var t = groups[a];
+    groups[a] = groups[j];
+    groups[j] = t;
+  }
+
+  O = [].concat.apply([], groups);
+  i = 0;
+  sd = false;
+  show();
+};
+
+$("rs").onclick = function() {
+  O = C.slice();
+  i = 0;
+  sd = false;
+  show();
+};
+
+$("s3").innerHTML = D.map(function(d) {
+  return (
+    "<div class=it>" +
+      "<h3>" + esc(d.n) + "</h3>" +
+      "<h4>Preflight</h4>" +
+      lst(d.p, d.ord ? "ol" : "ul") +
+      (d.o ? "<h4>Operation</h4>" + lst(d.o, "ol") : "") +
+      (d.features ? "<h4>Features</h4>" + lst(d.features, "ul") : "") +
+      (d.note ? "<p class=sub>" + esc(d.note) + "</p>" : "") +
+      (d.k || []).map(function(k) {
+        return (
+          "<h4>Knowledge Validation · " + esc(d.n) + "</h4>" +
+          "<p><b>" + esc(k[0]) + "</b> " + esc(k[1]) + "</p>"
+        );
+      }).join("") +
+    "</div>"
+  );
+}).join("");
+
+$("s3").innerHTML += `
+  <div class="it">
+    <h3>Grouped review</h3>
+
+    <h4>Present &amp; secure only</h4>
+    <p>
+      MRT, crew life vest, PED Fire Kit, Restraint Kit, Wheelchair Stowage Kit,
+      Fire Resistant Gloves, and Life Raft.
+    </p>
+
+    <h4>Numbers to remember</h4>
+    <p>
+      12 infant life vests; 6 adult/child life vest spares; POB at least
+      1500 psi; 5 seatbelt extensions per kit, 10 total; 10–50 spare PSICs;
+      3 CPCL copies under FA1 jumpseat; ELS cabin lights bright 30 minutes
+      before the first flight.
+    </p>
+
+    <h4>Lights, colors and sounds</h4>
+    <p>
+      AED: flashing green; flashlight: green TEST light; Halotron: green gauge
+      zone; Essex PBE: blue humidity indicator and two seals; oxygen flow:
+      hissing and flashing green light; megaphone: click and green light.
+    </p>
+
+    <h4>Practice the sequences</h4>
+    <p>
+      Flashlight, ELT, megaphone and wheelchair operations; interphone and PA
+      preflight. Review life vest features and the PBE and POB knowledge
+      questions aloud.
+    </p>
+
+    <h3>Study tips</h3>
+
+    <h4>Learn by pattern</h4>
+    <p>
+      Many items are just present &amp; secure. Spend your time on the
+      exceptions: numbers (1500 psi, 12 infant vests, 6 adult/child spares,
+      5 per kit / 10 total, 10 to 50 PSICs) and colors (blue humidity
+      indicator, green light, green zone).
+    </p>
+
+    <h4>Group items that share steps</h4>
+    <ul>
+      <li>
+        Seal intact: EEMK, First Aid Kit, flashlight, Halotron, ELT,
+        PBE (two seals), Biohazard Kit
+      </li>
+      <li>Not opened / not expired: Tarmac Delay Kit</li>
+      <li>
+        Interphone and PA are nearly identical, so learn them as one sequence
+      </li>
+    </ul>
+
+    <h4>Practice out loud, in order</h4>
+    <p>
+      Walk through each preflight physically while saying the steps. Do the
+      sequence items (flashlight, ELT, wheelchair, interphone, PA) from memory
+      first, then check.
+    </p>
+
+    <h4>Learn KV answers word for word</h4>
+    <p>They are short and likely to be asked verbatim.</p>
+
+    <h4>Quiz each other</h4>
+    <p>
+      Have a classmate read the item name from this list while you recite
+      the steps.
+    </p>
+
+    <h4>Confirm with your instructor</h4>
+    <p>
+      Revisions and aircraft types can change items, so check this list
+      against your manual.
+    </p>
+  </div>
+`;
+
+var qi = 0;
+var sc = 0;
+var qs = [];
+
+function qstart() {
+  qs = Q.slice().sort(function() {
+    return Math.random() - .5;
+  });
+
+  qi = 0;
+  sc = 0;
+  qshow();
+}
+
+function qshow() {
+  var s = $("s2");
+
+  if (qi >= qs.length) {
+    s.innerHTML =
+      "<div class=q>" +
+        "<div class=t>Score: " + sc + " / " + qs.length + "</div>" +
+        "<p><button class=pri id=ag>Try again</button></p>" +
+      "</div>";
+
+    $("ag").onclick = qstart;
+    return;
+  }
+
+  var q = qs[qi];
+
+  var o = q.slice(1).map(function(t, k) {
+    return { t: t, c: k == 0 };
+  }).sort(function() {
+    return Math.random() - .5;
+  });
+
+  s.innerHTML =
+    "<div class=q>" +
+      "<div class=sub>Question " + (qi + 1) + " of " + qs.length + "</div>" +
+      "<div class=t>" + esc(q[0]) + "</div>" +
+      o.map(function(x, k) {
+        return (
+          "<button class=opt data-k=" + k + ">" +
+          esc(x.t) +
+          "</button>"
+        );
+      }).join("") +
+      "<div class=fb id=fb></div>" +
+    "</div>";
+
+  s.querySelectorAll(".opt").forEach(function(b) {
+    b.onclick = function() {
+      var x = o[b.dataset.k];
+
+      if (x.c) {
+        sc++;
+      }
+
+      s.querySelectorAll(".opt").forEach(function(e, k) {
+        e.disabled = true;
+
+        if (o[k].c) {
+          e.classList.add("ok");
+        } else if (e === b) {
+          e.classList.add("no");
+        }
+      });
+
+      $("fb").innerHTML =
+        (x.c ? "Correct." : "Not quite. Correct answer highlighted.") +
+        "<br><button class=pri id=nq>Next</button>";
+
+      $("nq").onclick = function() {
+        qi++;
+        qshow();
+      };
+    };
+  });
+}
+
+function tab(n) {
+  for (var k = 1; k < 4; k++) {
+    $("s" + k).classList.toggle("hide", k != n);
+    $("b" + k).classList.toggle("on", k == n);
+  }
+}
+
+[1, 2, 3].forEach(function(n) {
+  $("b" + n).onclick = function() {
+    tab(n);
+  };
+});
+
+show();
+qstart();
+</script>
+</main>
+</body>
+</html>
+```
